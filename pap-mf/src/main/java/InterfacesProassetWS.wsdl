@@ -1,0 +1,169 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+	xmlns:tns="http://ws.interfacesproasset.infonavit.org.mx/InterfacesProassetWS/"
+	targetNamespace="http://ws.interfacesproasset.infonavit.org.mx/InterfacesProassetWS/">
+	<wsdl:types>
+		<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+			targetNamespace="http://ws.interfacesproasset.infonavit.org.mx/InterfacesProassetWS/"
+			version="1.0">
+			<xs:element name="registrarPoliza" type="tns:registrarPoliza" />
+			<xs:element name="registrarPolizaResponse" type="tns:registrarPolizaResponse" />
+			<xs:element name="simularPoliza" type="tns:simularPoliza" />
+			<xs:element name="simularPolizaResponse" type="tns:simularPolizaResponse" />
+			<xs:complexType name="registrarPoliza">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="archivoBase64" type="xs:string" />
+					<xs:element minOccurs="0" name="cabeceras" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="registrarPolizaResponse">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="return"
+						type="tns:registroPolizaRespuestaVo" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="registroPolizaRespuestaVo">
+				<xs:complexContent>
+					<xs:extension base="tns:respuesta">
+						<xs:sequence>
+							<xs:element maxOccurs="unbounded" minOccurs="0"
+								name="indicadoresDetalle" nillable="true" type="tns:indicadorDetalle" />
+						</xs:sequence>
+					</xs:extension>
+				</xs:complexContent>
+			</xs:complexType>
+			<xs:complexType name="respuesta">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="codigo" type="xs:string" />
+					<xs:element minOccurs="0" name="codigoDesc" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="indicadorDetalle">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="numeroDocumentoReferencia"
+						type="xs:string" />
+					<xs:element minOccurs="0" name="posicionesContables"
+						type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="simularPoliza">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="simulacionPeticion"
+						type="tns:simulacionPeticion" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="simulacionPeticion">
+				<xs:sequence>
+					<xs:element maxOccurs="unbounded" minOccurs="0" name="cabeceras"
+						nillable="true" type="tns:cabecera" />
+					<xs:element maxOccurs="unbounded" minOccurs="0" name="posiciones"
+						nillable="true" type="tns:posicion" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="cabecera">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="bktxt" type="xs:string" />
+					<xs:element minOccurs="0" name="blart" type="xs:string" />
+					<xs:element minOccurs="0" name="bldat" type="xs:string" />
+					<xs:element minOccurs="0" name="budat" type="xs:string" />
+					<xs:element minOccurs="0" name="bukrs" type="xs:string" />
+					<xs:element minOccurs="0" name="monat" type="xs:string" />
+					<xs:element minOccurs="0" name="waers" type="xs:string" />
+					<xs:element minOccurs="0" name="xblnr" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="posicion">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="bschl" type="xs:string" />
+					<xs:element minOccurs="0" name="hkont" type="xs:string" />
+					<xs:element minOccurs="0" name="sgtxt" type="xs:string" />
+					<xs:element minOccurs="0" name="wrbtr" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="simularPolizaResponse">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="return"
+						type="tns:simulacionPolizaRespuestaVo" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="simulacionPolizaRespuestaVo">
+				<xs:complexContent>
+					<xs:extension base="tns:respuesta">
+						<xs:sequence>
+							<xs:element maxOccurs="unbounded" minOccurs="0" name="mensajes"
+								nillable="true" type="tns:mensaje" />
+						</xs:sequence>
+					</xs:extension>
+				</xs:complexContent>
+			</xs:complexType>
+			<xs:complexType name="mensaje">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="field" type="xs:string" />
+					<xs:element minOccurs="0" name="id" type="xs:string" />
+					<xs:element minOccurs="0" name="logMsgNo" type="xs:string" />
+					<xs:element minOccurs="0" name="logNo" type="xs:string" />
+					<xs:element minOccurs="0" name="message" type="xs:string" />
+					<xs:element minOccurs="0" name="msgv1" type="xs:string" />
+					<xs:element minOccurs="0" name="msgv2" type="xs:string" />
+					<xs:element minOccurs="0" name="msgv3" type="xs:string" />
+					<xs:element minOccurs="0" name="msgv4" type="xs:string" />
+					<xs:element minOccurs="0" name="number" type="xs:string" />
+					<xs:element minOccurs="0" name="parameter" type="xs:string" />
+					<xs:element minOccurs="0" name="row" type="xs:string" />
+					<xs:element minOccurs="0" name="system" type="xs:string" />
+					<xs:element minOccurs="0" name="type" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="registrarPolizaIn">
+		<wsdl:part element="tns:registrarPoliza" name="parameters" />
+	</wsdl:message>
+	<wsdl:message name="registrarPolizaOut">
+		<wsdl:part element="tns:registrarPolizaResponse" name="registrarPolizaResponse" />
+	</wsdl:message>
+	<wsdl:message name="simularPolizaIn">
+		<wsdl:part element="tns:simularPoliza" name="parameters" />
+	</wsdl:message>
+	<wsdl:message name="simularPolizaOut">
+		<wsdl:part element="tns:simularPolizaResponse" name="simularPolizaResponse" />
+	</wsdl:message>
+	<wsdl:portType name="InterfacesProassetWS">
+		<wsdl:operation name="registrarPoliza" parameterOrder="parameters">
+			<wsdl:input message="tns:registrarPolizaIn" />
+			<wsdl:output message="tns:registrarPolizaOut" />
+		</wsdl:operation>
+		<wsdl:operation name="simularPoliza" parameterOrder="parameters">
+			<wsdl:input message="tns:simularPolizaIn" />
+			<wsdl:output message="tns:simularPolizaOut" />
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+		name="InterfacesProassetWSBinding" type="tns:InterfacesProassetWS">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="registrarPoliza">
+			<soap:operation soapAction="" />
+			<wsdl:input>
+				<soap:body parts="parameters" use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="simularPoliza">
+			<soap:operation soapAction="" />
+			<wsdl:input>
+				<soap:body parts="parameters" use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="InterfacesProassetServiceWS">
+		<wsdl:port binding="tns:InterfacesProassetWSBinding" name="InterfacesProassetPort">
+			<soap:address xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+				location="https://127.0.0.1:7443/InterfacesProassetServiceWS/InterfacesProassetWSProd" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,251 @@
+<!-- <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%> -->
+
+<div ng-app="myApp"  class="ng-cloak"  ng-controller="EditarUsuarioController as editarUsuarioController"  align ="center" >
+
+	<div class="" style="width: 100%; height: 60%; min-height:60%; minborder-color: green;border-style:hidden;">
+   		
+		<br>
+		<br>
+		<div align="center"    style="width: 80%; height: 40%; text-align: center; display: inline-block;  ">
+			<!-- Default panel contents -->
+
+			<div class="panel panel-default">
+		
+				<form ng-submit="submit()" name="myForm" class="form-horizontal">
+					<br>
+						<p style="font-size: 1.1em;font-weight: bold; " >Datos generales</p>
+					<hr>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+								<input name="username2" id="username2" type="hidden"  value="${message}" />
+						<br>
+							<label class="col-md-3 control-label" for="username">Usuario:</label>
+							<div class="col-md-9">
+								<input id="username" type="text" ng-model="usuario.usuario" name="username" readonly="readonly"
+									class="username form-control input-md"
+									placeholder="Introduce Usuario" required ng-minlength="5" autocomplete="off" />
+								<div class="has-error" ng-show="myForm.username.$dirty">
+									<span ng-show="myForm.username.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.username.$error.minlength">El tama&ntilde;o minimo es 5,</span> 
+									<span ng-show="myForm.username.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="nombre">Nombre:*</label>
+							<div class="col-md-9">
+								<input id="nombre" type="text" ng-model="usuario.nombre" name="nombre"
+									class="username form-control input-md"
+									placeholder="Introduce Nombre" required ng-minlength="2" autocomplete="off" />
+								<div class="has-error" ng-show="myForm.nombre.$dirty">
+									<span ng-show="myForm.nombre.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.nombre.$error.minlength">El tama&ntilde;o minimo es 5,</span> 
+									<span ng-show="myForm.nombre.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="correo">Correo:*</label>
+							<div class="col-md-9">
+								<input id="correo" type="email" ng-model="usuario.correo" name="correo"
+									class="username form-control input-md"
+									placeholder="Introduce Correo" required ng-minlength="5"  autocomplete="off"/>
+								<div class="has-error" ng-show="myForm.correo.$dirty">
+									<span ng-show="myForm.correo.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.correo.$error.minlength">El tama&ntilde;o minimo es 5,</span> 
+									<span ng-show="myForm.correo.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>					
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<div class="col-md-3">
+							</div>	
+							<div class="col-md-7">
+							<!-- ng-click="generarNuevoPassword()"  -->
+								<a   class="btn btn-primary btn-sm" role="button" 
+									ng-click="openModalConfirmar('lg', 'Generar Nueva Contrase&ntilde;a', 1)" >
+									<span class="glyphicon glyphicon-edit"></span>Generar Nueva Contrase&ntilde;a</a>
+								</a>
+								<a ng-href=""  class="btn btn-primary btn-sm" role="button" 
+									ng-click="openModalConfirmar('lg', 'Inactivar Usuario', 2)" 
+									ng-show="usuario.estatus === 1">
+									<span class="glyphicon glyphicon-edit"></span>Desactivar</a>
+								</a>
+								<a ng-href=""  class="btn btn-primary btn-sm" role="button" 
+									ng-click="openModalConfirmar('lg', 'Activar Usuario', 3)" 
+									ng-show="usuario.estatus !=1">
+									<span class="glyphicon glyphicon-edit"></span>Activar</a>
+								</a>
+								<a ng-href=""  class="btn btn-primary btn-sm" role="button" 
+									ng-click="openModalConfirmar('lg', 'Desbloquear Por Intentos', 4)" >
+									<span class="glyphicon glyphicon-edit"></span>Desbloqueo por intentos fallidos</a>
+								</a>
+							</div>
+							<div class="col-md-2">
+							</div>
+			
+						</div>
+		
+					</div>
+					
+
+					<div class="row">
+					    <div style="text-align: left;"> 
+					    	<uib-alert ng-repeat="alert in alerts2" type="{{alert.type}}" close="closeAlert2($index)" dismiss-on-timeout="{{alert.time}}" ><p ng-bind-html="alert.msg"></p></uib-alert>  
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="usuarioCIF">Contrase&ntilde;a:</label>
+							<div class="col-md-2">
+								<input id="password" type="password" ng-model="usuario.password" name="password"
+									class="username form-control input-md" autocomplete="off"/>
+							</div>
+							<div class="col-md-2">
+								<a ng-href=""  class="btn btn-primary btn-sm" role="button" 
+									ng-click="openModalConfirmar('lg', 'Cambiar Contraseña', 5)" 
+								>
+									<span class="glyphicon glyphicon-edit"></span>Cambiar Contrase&ntilde;a</a>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<hr>
+						<p style="font-size: 1.1em;font-weight: bold; " >Rol</p>
+					<hr>
+					<div class="row">
+						<div class="form-group col-md-12">
+							<div ng-repeat="usuarioRol in usuario.roles">
+								<label class="col-md-3 control-label" >{{usuarioRol.descripcion}}:</label>
+								<div class="col-md-3">
+									<input  type="radio"  ng-click="actualizarRol(usuarioRol.idRol)"
+										class="username form-control input-md"  ng-checked="usuarioRol.seleccionado"   />
+								</div>
+							</div>
+						</div>
+					</div>
+				<!-- 	<hr>
+						<p style="font-size: 1.1em;font-weight: bold; " >Menú</p>
+					<hr>
+					<div class="row">
+						<div class="col-md-3" >
+						</div>
+						<div class="col-md-6" >
+							<div style="text-align: left;" >
+								<ul>									
+									<li ng-repeat="menuDTO in menuDTO" ng-include="'menuTreeEditar'" ></li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-md-3" >
+						</div>
+					</div> -->
+					
+				</form>
+				
+				<div class="row"   >
+				<div align="right">
+				
+				     <div class="col-md-12" style="margin: 18px -14;">
+       			<button type="button" class="btn btn-default btn-sm" ng-click="actualizarUsuario3()" ng-disabled="myForm.$invalid">
+       			<span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> Guardar</button>
+         				
+				<a ng-href="#" class="btn btn-danger btn-sm" role="button">
+					<span class="glyphicon glyphicon-edit"></span>Cancelar</a>
+			
+			</div>
+				</div>
+
+</div>
+					
+			</div>
+			
+		</div>
+	
+	</div>
+	
+	<div class="row" style="width: 92%;">
+		<div class="col-md-12">
+			<div class="col-md-2">
+			</div>
+			<div class="col-md-5">
+				<dir-pagination-controls max-size="10" direction-links="true" boundary-links="true"
+							on-page-change="editarUsuarioController.getData(newPageNumber)" /> 
+			</div>
+			<div class="col-md-1">
+			</div>
+			
+		</div>
+	</div>
+	
+	
+			
+	<div class="row" style="width: 92%;">
+		<div class="col-md-12">
+
+		    <div style="text-align: left;"> 
+		    	<uib-alert ng-repeat="alert in alerts" type="{{alert.type}}" close="closeAlert($index)" dismiss-on-timeout="{{alert.time}}" ><p ng-bind-html="alert.msg"></p></uib-alert>  
+			</div>
+		
+		</div>
+	</div>
+	
+	
+	
+</div>
+
+
+
+
+<script type="text/ng-template" id="menuTreeEditar">
+		<div ng-if="!menuDTO.menusDTO"  style="border-bottom: medium solid red; border-color: red; border-bottom-style: dotted; border-width: 1px;" >
+			<span ng-if="!menuDTO.menusDTO" >{{menuDTO.titulo}}</span> 
+			<span ng-if="!menuDTO.menusDTO" style="display: block;float: right;">{{menuDTO.descEventoMenu}}</span>
+		</div>
+		<span ng-if="menuDTO.menusDTO"  >{{menuDTO.titulo}}</span>
+	<ul>
+		<li ng-repeat="menuDTO in menuDTO.menusDTO"  ng-include="'menuTreeEditar'">
+		</li>
+	</ul>
+</script>
+
+<script type="text/ng-template" id="alert.html">
+	<div class="alert" style="background-color:#fa39c3;color:white" role="alert">
+		<div ng-transclude></div>
+	</div>
+</script>
+<script type="text/ng-template" id="alert2.html">
+	<div class="alert" style="background-color:#fa39c3;color:white" role="alert">
+		<div ng-transclude></div>
+	</div>
+</script>
+<script type="text/ng-template" id="modalConfirmar.html">
+	<div align="center" style="text-align: center;  border-style: solid; padding: 10px;  text-align: center; ">
+		<br>
+		<span class="lead"  style="font-size: 2.5em;" >Confirmar </span>
+		<br>
+		<br>
+		<br>
+		<div align="center"    style="width: 90%; height: 40%; text-align: center; display: inline-block; font-size: 1.5em;  ">
+			<!-- Default panel contents -->
+			Esta seguro que quiere {{mensaje}}
+		</div>
+
+        <div class="modal-footer">
+			<button class="btn btn-primary btn-sm" type="button" ng-click="ok()">Aceptar</button>
+            <button class="btn btn-primary btn-sm" type="button" ng-click="cancel()">Cancelar</button> 
+        </div>
+  	</div>
+</script>

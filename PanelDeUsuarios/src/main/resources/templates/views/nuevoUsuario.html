@@ -1,0 +1,217 @@
+
+
+<div ng-app="myApp" ng-controller="NuevoUsuarioController as ctrl"  align ="center" >
+
+	<div style="width: 100%; height: 60%; min-height:60%; minborder-color: green;border-style:hidden;">
+   		
+		<br>
+		<br>
+		
+		<div align="center"    style="width: 80%; height: 40%; text-align: center; display: inline-block;  ">
+			<!-- Default panel contents -->
+
+			<div class="panel panel-default">
+		
+				<form ng-submit="ctrl.submit()" name="myForm" class="form-horizontal">
+					
+					<br>
+						<p style="font-size: 1.1em;font-weight: bold; " >Datos generales</p>
+					<hr>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="username">Usuario:*</label>
+							<div class="col-md-9">
+								<input id="username" type="text" ng-model="ctrl.usuario.usuario" name="username"
+									class="username form-control input-md"
+									placeholder="Introduce Usuario" required ng-minlength="5" autocomplete="off" />
+								<div class="has-error" ng-show="myForm.username.$dirty">
+									<span ng-show="myForm.username.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.username.$error.minlength">El tama&ntilde;o minimo es 5,</span> 
+									<span ng-show="myForm.username.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="nombre">Nombre:*</label>
+							<div class="col-md-9">
+								<input id="nombre" type="text" ng-model="ctrl.usuario.nombre" name="nombre"
+									class="username form-control input-md"
+									placeholder="Introduce Nombre" required ng-minlength="5" autocomplete="off" />
+								<div class="has-error" ng-show="myForm.nombre.$dirty">
+									<span ng-show="myForm.nombre.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.nombre.$error.minlength">El tama&ntilde;o minimo es 5,</span> 
+									<span ng-show="myForm.nombre.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="correo">Correo:*</label>
+							<div class="col-md-9">
+								<input id="correo" type="email" ng-model="ctrl.usuario.correo" name="correo"
+									class="username form-control input-md"
+									placeholder="Introduce Correo" required ng-minlength="5" autocomplete="off" />
+								<div class="has-error" ng-show="myForm.correo.$dirty">
+									<span ng-show="myForm.correo.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.correo.$error.minlength">El tama&ntilde;o minimo es 5,</span> 
+									<span ng-show="myForm.correo.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="generarPassword">Generar Contrase&ntilde;a:*</label>
+							<div class="col-md-9">
+								<input id="generarPassword" type="checkbox" ng-model="ctrl.usuario.generarPassword" name="generarPassword"
+									class="username form-control input-md"
+									placeholder="Generar Contraseña" ng-required="ctrl.usuario.generarPassword" autocomplete="off"  />
+								<div class="has-error" ng-show="myForm.generarPassword.$dirty">
+									<span ng-show="myForm.generarPassword.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.generarPassword.$invalid">Campo no v&aacute;lido </span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row animate-show"  ng-show="!ctrl.usuario.generarPassword">
+						<div class="form-group col-md-12">
+							<label class="col-md-3 control-label" for="password">Contrase&ntilde;a:*</label>
+							<div class="col-md-9">
+								<input id="password" type="password" ng-model="ctrl.usuario.password" name="password"
+									class="username form-control input-md"
+									placeholder="Introduce Password" ng-required="!ctrl.usuario.generarPassword" ng-minlength="8" autocomplete="off" />
+								<div class="has-error" ng-show="myForm.password.$dirty">
+									<span ng-show="myForm.password.$error.required">Campo requerido,</span> 
+									<span ng-show="myForm.password.$error.minlength">El tama&ntilde;o minimo es 8,</span> 
+									<span ng-show="myForm.password.$invalid">Campo no v&aacute;lido</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<hr>
+						<p style="font-size: 1.1em;font-weight: bold; " >Rol</p>
+					<hr>
+
+					<div class="row">
+						<div class="form-group col-md-12">
+							<div ng-repeat="usuarioRol in  roles">
+								<label class="col-md-3 control-label" >{{usuarioRol.descripcion}}:</label>
+								<div class="col-md-3">
+									<input  type="radio"  ng-click="actualizarRol(usuarioRol.idRol)"
+										class="username form-control input-md"  ng-checked="usuarioRol.seleccionado" required="false"  />
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					
+				<!-- 	<hr>
+						<p style="font-size: 1.1em;font-weight: bold; " >Menú</p>
+					<hr>
+					
+					<div class="row">
+						<div class="col-md-3" >
+						</div>
+						<div class="col-md-6" >
+							<div style="text-align: left;" >
+								<ul>									
+									<li ng-repeat="menuDTO in menuDTO" ng-include="'menuTreeNuevo'" ></li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-md-3" >
+						</div>
+					</div>  -->
+
+				</form>
+
+				<div class="row">
+					<div class="form-group col-md-12">
+                        <div align="right">
+                        <div class="col-md-12"
+							style="margin: 18px 0;">
+							<button type="button" class="btn btn-default btn-sm"
+								ng-click="guardarUsuario()"
+								ng-disabled="ctrl.usuario.usuario === '' || ctrl.usuario.usuario === undefined ||  ctrl.usuario.nombre === '' || ctrl.usuario.nombre === undefined || ctrl.usuario.correo === '' || ctrl.usuario.correo === undefined  ||  (ctrl.usuario.generarPassword === false && (ctrl.usuario.password === '' || ctrl.usuario.password === undefined )) ">
+								<span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>&nbsp;Guardar
+							</button>
+
+							<a ng-href="#" class="btn btn-danger btn-sm" role="button">
+								<span class="glyphicon glyphicon-remove"></span>&nbsp;Cancelar
+							</a>
+
+						</div>
+						
+                        </div>
+
+
+					</div>
+
+
+
+
+
+
+
+				</div>
+
+			</div>
+		
+
+
+	</div>
+
+
+	
+	
+
+		
+	<div class="row" style="width: 92%;">
+		<div class="col-md-12">
+
+		    <div style="text-align: left;"> 
+		    	<uib-alert ng-repeat="alert in alerts" type="{{alert.type}}" close="closeAlert($index)" dismiss-on-timeout="{{alert.time}}" ><p ng-bind-html="alert.msg"></p></uib-alert>  
+			</div>
+		
+		</div>
+	</div>
+	
+	
+	
+
+	
+<script type="text/ng-template" id="menuTreeNuevo">
+		<div ng-if="!menuDTO.menusDTO"  style="border-bottom: medium solid red; border-color: red; border-bottom-style: dotted; border-width: 1px;" >
+			<span ng-if="!menuDTO.menusDTO" >{{menuDTO.titulo}}</span> 
+			<span ng-if="!menuDTO.menusDTO" style="display: block;float: right;">{{menuDTO.descEventoMenu}}</span>
+		</div>
+		<span ng-if="menuDTO.menusDTO"  >{{menuDTO.titulo}}</span>
+	<ul>
+		<li ng-repeat="menuDTO in menuDTO.menusDTO"  ng-include="'menuTreeNuevo'">
+		</li>
+	</ul>
+</script>
+
+<script type="text/ng-template" id="alert.html">
+	<div class="alert" style="background-color:#fa39c3;color:white" role="alert">
+		<div ng-transclude></div>
+	</div>
+</script>
+	
+	
+	
+	
+</div>
+</div>
+
+
+

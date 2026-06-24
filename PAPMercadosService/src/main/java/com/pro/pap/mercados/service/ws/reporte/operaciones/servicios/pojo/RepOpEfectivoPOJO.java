@@ -1,0 +1,488 @@
+
+package com.pro.pap.mercados.service.ws.reporte.operaciones.servicios.pojo;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.datatype.XMLGregorianCalendar;
+
+
+/**
+ * <p>Clase Java para RepOpEfectivoPOJO complex type.
+ * 
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * 
+ * <pre>
+ * &lt;complexType name="RepOpEfectivoPOJO">
+ *   &lt;complexContent>
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       &lt;sequence>
+ *         &lt;element name="EMISORA" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="FECHA_DE_LIQUIDACION" type="{http://www.w3.org/2001/XMLSchema}dateTime" minOccurs="0"/>
+ *         &lt;element name="NOMBRE_FISCAL" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="REFERENCIA" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="SERIE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="DESC_OPERACION_ING" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="FOLIO_CONTROL" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="ISIN" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="CONTRAPARTE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="CUENTA_EFECTIVO" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/>
+ *         &lt;element name="CUPON" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/>
+ *         &lt;element name="DESC_OPERACION" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="IMPORTE_ABONO" type="{http://www.w3.org/2001/XMLSchema}double" minOccurs="0"/>
+ *         &lt;element name="IMPORTE_CARGO" type="{http://www.w3.org/2001/XMLSchema}double" minOccurs="0"/>
+ *         &lt;element name="FECHA_CAPTURA" type="{http://www.w3.org/2001/XMLSchema}dateTime" minOccurs="0"/>
+ *         &lt;element name="INDICADOR" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *       &lt;/sequence>
+ *     &lt;/restriction>
+ *   &lt;/complexContent>
+ * &lt;/complexType>
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "RepOpEfectivoPOJO", propOrder = {
+    "emisora",
+    "fechadeliquidacion",
+    "nombrefiscal",
+    "referencia",
+    "serie",
+    "descoperacioning",
+    "foliocontrol",
+    "isin",
+    "contraparte",
+    "cuentaefectivo",
+    "cupon",
+    "descoperacion",
+    "importeabono",
+    "importecargo",
+    "fechacaptura",
+    "indicador"
+})
+public class RepOpEfectivoPOJO {
+
+    @XmlElementRef(name = "EMISORA", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> emisora;
+    @XmlElement(name = "FECHA_DE_LIQUIDACION")
+    @XmlSchemaType(name = "dateTime")
+    protected XMLGregorianCalendar fechadeliquidacion;
+    @XmlElementRef(name = "NOMBRE_FISCAL", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> nombrefiscal;
+    @XmlElementRef(name = "REFERENCIA", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> referencia;
+    @XmlElementRef(name = "SERIE", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> serie;
+    @XmlElementRef(name = "DESC_OPERACION_ING", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> descoperacioning;
+    @XmlElementRef(name = "FOLIO_CONTROL", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> foliocontrol;
+    @XmlElementRef(name = "ISIN", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> isin;
+    @XmlElementRef(name = "CONTRAPARTE", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> contraparte;
+    @XmlElementRef(name = "CUENTA_EFECTIVO", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<Integer> cuentaefectivo;
+    @XmlElementRef(name = "CUPON", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<Integer> cupon;
+    @XmlElementRef(name = "DESC_OPERACION", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> descoperacion;
+    @XmlElementRef(name = "IMPORTE_ABONO", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<Double> importeabono;
+    @XmlElementRef(name = "IMPORTE_CARGO", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<Double> importecargo;
+    @XmlElement(name = "FECHA_CAPTURA")
+    @XmlSchemaType(name = "dateTime")
+    protected XMLGregorianCalendar fechacaptura;
+    @XmlElementRef(name = "INDICADOR", namespace = "http://pojo.servicios", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> indicador;
+
+    /**
+     * Obtiene el valor de la propiedad emisora.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getEMISORA() {
+        return emisora;
+    }
+
+    /**
+     * Define el valor de la propiedad emisora.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setEMISORA(JAXBElement<String> value) {
+        this.emisora = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fechadeliquidacion.
+     * 
+     * @return
+     *     possible object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public XMLGregorianCalendar getFECHADELIQUIDACION() {
+        return fechadeliquidacion;
+    }
+
+    /**
+     * Define el valor de la propiedad fechadeliquidacion.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public void setFECHADELIQUIDACION(XMLGregorianCalendar value) {
+        this.fechadeliquidacion = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad nombrefiscal.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getNOMBREFISCAL() {
+        return nombrefiscal;
+    }
+
+    /**
+     * Define el valor de la propiedad nombrefiscal.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setNOMBREFISCAL(JAXBElement<String> value) {
+        this.nombrefiscal = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad referencia.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getREFERENCIA() {
+        return referencia;
+    }
+
+    /**
+     * Define el valor de la propiedad referencia.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setREFERENCIA(JAXBElement<String> value) {
+        this.referencia = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad serie.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getSERIE() {
+        return serie;
+    }
+
+    /**
+     * Define el valor de la propiedad serie.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setSERIE(JAXBElement<String> value) {
+        this.serie = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad descoperacioning.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getDESCOPERACIONING() {
+        return descoperacioning;
+    }
+
+    /**
+     * Define el valor de la propiedad descoperacioning.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setDESCOPERACIONING(JAXBElement<String> value) {
+        this.descoperacioning = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad foliocontrol.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getFOLIOCONTROL() {
+        return foliocontrol;
+    }
+
+    /**
+     * Define el valor de la propiedad foliocontrol.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setFOLIOCONTROL(JAXBElement<String> value) {
+        this.foliocontrol = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad isin.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getISIN() {
+        return isin;
+    }
+
+    /**
+     * Define el valor de la propiedad isin.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setISIN(JAXBElement<String> value) {
+        this.isin = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad contraparte.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getCONTRAPARTE() {
+        return contraparte;
+    }
+
+    /**
+     * Define el valor de la propiedad contraparte.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setCONTRAPARTE(JAXBElement<String> value) {
+        this.contraparte = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad cuentaefectivo.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Integer }{@code >}
+     *     
+     */
+    public JAXBElement<Integer> getCUENTAEFECTIVO() {
+        return cuentaefectivo;
+    }
+
+    /**
+     * Define el valor de la propiedad cuentaefectivo.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Integer }{@code >}
+     *     
+     */
+    public void setCUENTAEFECTIVO(JAXBElement<Integer> value) {
+        this.cuentaefectivo = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad cupon.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Integer }{@code >}
+     *     
+     */
+    public JAXBElement<Integer> getCUPON() {
+        return cupon;
+    }
+
+    /**
+     * Define el valor de la propiedad cupon.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Integer }{@code >}
+     *     
+     */
+    public void setCUPON(JAXBElement<Integer> value) {
+        this.cupon = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad descoperacion.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getDESCOPERACION() {
+        return descoperacion;
+    }
+
+    /**
+     * Define el valor de la propiedad descoperacion.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setDESCOPERACION(JAXBElement<String> value) {
+        this.descoperacion = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad importeabono.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Double }{@code >}
+     *     
+     */
+    public JAXBElement<Double> getIMPORTEABONO() {
+        return importeabono;
+    }
+
+    /**
+     * Define el valor de la propiedad importeabono.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Double }{@code >}
+     *     
+     */
+    public void setIMPORTEABONO(JAXBElement<Double> value) {
+        this.importeabono = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad importecargo.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Double }{@code >}
+     *     
+     */
+    public JAXBElement<Double> getIMPORTECARGO() {
+        return importecargo;
+    }
+
+    /**
+     * Define el valor de la propiedad importecargo.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Double }{@code >}
+     *     
+     */
+    public void setIMPORTECARGO(JAXBElement<Double> value) {
+        this.importecargo = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fechacaptura.
+     * 
+     * @return
+     *     possible object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public XMLGregorianCalendar getFECHACAPTURA() {
+        return fechacaptura;
+    }
+
+    /**
+     * Define el valor de la propiedad fechacaptura.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public void setFECHACAPTURA(XMLGregorianCalendar value) {
+        this.fechacaptura = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad indicador.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getINDICADOR() {
+        return indicador;
+    }
+
+    /**
+     * Define el valor de la propiedad indicador.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setINDICADOR(JAXBElement<String> value) {
+        this.indicador = value;
+    }
+
+}

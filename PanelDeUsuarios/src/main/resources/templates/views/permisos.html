@@ -1,0 +1,163 @@
+
+
+
+<style>
+ 
+ .functionBox{
+
+		
+		height : 400px; 
+		overflow-y: scroll;
+
+
+	} 	
+
+	.checkbox-grid li {
+    display: block;
+    float: left;
+    width: 30%;
+}
+
+
+</style>
+
+<div ng-controller="PermisoController">
+
+<div  id="cambioAplicado"  class="alert alert-success alert-dismissable" style="background-color: #c00000;color: white;"  >
+  
+  <strong>Cambio Aplicado Correctamente.</strong>  
+</div>
+
+
+<div class="row">
+
+     <h1>Asignacion de funciones al rol: {{selectedRol.descripcion}} </h1>
+     <br>
+     
+     <div>
+     
+	        <div style="float: left; padding-right: 20px;" >
+	
+				<label for="">Seleccione el rol : </label> <select
+					ng-model="form.rol"  ng-change="getFunctions()">
+					<option  ng-repeat="rol in roles" value="{{rol.idRol}}">{{rol.descripcion}}</option>
+	
+				</select>
+			</div>
+	
+			<div style="float: left; padding-right: 20px;">
+				<label for="buscar">Buscar funcion:</label> <input type="text"
+					name="buscar" placeholder="Buscar funciones" ng-model="nombrefuncion">
+			</div>
+	
+	
+			<div style="float: left; padding-right: 20px;">
+				<label for=""> Solo seleccionados :</label> <input type="checkbox" ng-model="activo"  ng-change="filtroDeActivo()">
+			</div>
+			
+			<div>
+				<label for=""> Editar Funciones : </label> <input type="checkbox" ng-model="editarFunciones"   >
+			</div>
+        
+     </div>
+     
+     <br>
+     
+   <!--   <div> -->
+     
+        <div class="functionBox" class="col-md-12">
+
+			<ul class="checkbox-grid">
+				<li ng-repeat="funcion in funciones | filter :{'descripcion':  nombrefuncion,'activo':activo}"><input
+					class="form-check-input" type="checkbox"
+					id="{{funcion.nombreFunction}}" ng-model="funcion.activo"  ng-change="seleccionarDeSeleccionar(funcion)" ng-disabled="editarFunciones">
+					<label class="form-check-label" for={{funcion.nombreFunction}}>
+						<a href=""  ng-click="editarfuncion(funcion)" data-target="#myModal">{{funcion.descripcion}}</a>
+				</label></li>
+			</ul>
+     
+     
+     <!-- </div> -->
+    
+
+</div>
+</div>
+    
+    
+  
+
+<!-- Modal -->
+
+<!-- <div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+
+    Modal content
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Alerta</h4>
+      </div>
+      <div class="modal-body">
+        <p>Desea editar esta funcion ?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+         <a href="" ng-click="editarfuncion()" type="button" class="btn btn-primary" data-dismiss="modal">Continuar</a>
+      </div>
+    </div>
+
+  </div>
+</div> -->
+
+
+<!-- Modal -->
+<div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Funcion a editar: {{selectedFunction.descripcion}}</h4>
+      </div>
+      <div class="modal-body">
+      
+      <div >
+      
+	       <div style="float: left; padding-right: 20px;">  
+	         <label for="buscar">Buscar recurso:</label> <input type="text"	name="buscar" placeholder="Buscar funciones" ng-model="recursoUrl">
+		  </div>
+		      
+		  <div >
+		     <label for=""> Solo seleccionados :</label> <input type="checkbox" ng-model="activoRecurso"  ng-change="filtroDeActivoRecurso()">
+		  </div>
+      
+      
+      </div>
+
+        <br>
+      
+	      <div class="functionBox">
+		        <ul >
+					<li ng-repeat="recurso in recursos | filter :{'url':  recursoUrl,'activo':activoRecurso}"><input
+						class="form-check-input" type="checkbox"
+						id="{{recurso.idPermission}}" ng-model="recurso.activo"  ng-change="seleccionarDeSeleccionarRecurso(recurso)">
+						<label class="form-check-label" for={{funcion.nombreFunction}}>
+							{{recurso.url}}
+					</label></li>
+		        </ul>
+	      </div>
+
+        
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+	
+
+
+</div>
